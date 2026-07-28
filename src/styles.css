@@ -1,0 +1,185 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Bebas Neue", "Barlow", sans-serif;
+}
+
+@utility text-mega {
+  font-size: clamp(5rem, 15vw, 16rem);
+  line-height: 0.78;
+  letter-spacing: 0;
+}
+
+@utility text-stadium {
+  font-size: clamp(3.8rem, 11vw, 12.5rem);
+  line-height: 0.82;
+  letter-spacing: 0;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-blood: var(--blood);
+  --color-ash: var(--ash);
+  --color-bone: var(--bone);
+  --color-steel: var(--steel);
+  --color-chrome: var(--chrome);
+  --color-laser: var(--laser);
+  --color-panel: var(--panel);
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(0.134 0.0051 262.32);
+  --foreground: oklch(0.8569 0.0141 247.99);
+  --card: oklch(0.185 0.009 265);
+  --card-foreground: oklch(0.8569 0.0141 247.99);
+  --popover: oklch(0.185 0.009 265);
+  --popover-foreground: oklch(0.8569 0.0141 247.99);
+  --primary: oklch(0.6427 0.2429 27.57);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.297 0.0134 267.1);
+  --secondary-foreground: oklch(0.8569 0.0141 247.99);
+  --muted: oklch(0.245 0.011 266);
+  --muted-foreground: oklch(0.69 0.012 252);
+  --accent: oklch(0.297 0.0134 267.1);
+  --accent-foreground: oklch(0.8569 0.0141 247.99);
+  --destructive: oklch(0.6427 0.2429 27.57);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.297 0.0134 267.1);
+  --input: oklch(0.297 0.0134 267.1);
+  --ring: oklch(0.6427 0.2429 27.57);
+  --blood: oklch(0.48 0.2 27.57);
+  --ash: oklch(0.18 0.009 265);
+  --bone: oklch(0.8569 0.0141 247.99);
+  --steel: oklch(0.297 0.0134 267.1);
+  --chrome: oklch(0.8569 0.0141 247.99);
+  --laser: oklch(0.6427 0.2429 27.57);
+  --panel: oklch(0.18 0.009 265);
+}
+
+.dark {
+  --background: oklch(0.134 0.0051 262.32);
+  --foreground: oklch(0.8569 0.0141 247.99);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@utility grain {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image:
+      repeating-radial-gradient(circle at 20% 30%, color-mix(in oklab, var(--foreground) 14%, transparent) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, color-mix(in oklab, var(--foreground) 5%, transparent) 0 1px, transparent 1px 5px);
+  }
+}
+
+@utility marquee-track {
+  animation: marquee 24s linear infinite;
+}
+
+@utility boost-line {
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  filter: drop-shadow(0 0 18px color-mix(in oklab, var(--primary) 70%, transparent));
+}
+
+@utility chrome-shadow {
+  filter: drop-shadow(0 34px 60px color-mix(in oklab, var(--background) 88%, transparent)) drop-shadow(0 0 38px color-mix(in oklab, var(--primary) 24%, transparent));
+}
+
+@utility stadium-mask {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-depth {
+  0%,
+  100% {
+    transform: scale(0.88) rotate(var(--depth-rotate));
+    opacity: 0.18;
+  }
+  50% {
+    transform: scale(1.06) rotate(var(--depth-rotate));
+    opacity: 0.42;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body.crosshair-on,
+body.crosshair-on a,
+body.crosshair-on button {
+  cursor: none;
+}
